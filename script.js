@@ -6,7 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const packSelect = document.getElementById('packSelect');
   const packLinks = document.querySelectorAll('.pack-link');
   const quoteForm = document.getElementById('quoteForm');
+  const submitBtn = document.getElementById('submitBtn');
   const confirmationMsg = document.getElementById('confirmationMsg');
+  const errorMsg = document.getElementById('errorMsg');
 
   // Interrupteur Allumer / Éteindre
   toggleBtn.addEventListener('click', () => {
@@ -32,25 +34,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Gestion de l'envoi du formulaire via mailto
-  quoteForm.addEventListener('submit', (e) => {
+  // Envoi du formulaire en arrière-plan via Web3Forms (API)
+  quoteForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const text = document.getElementById('enseigneText').value;
-    const pack = packSelect.value;
-    const width = document.getElementById('widthInput').value || 'Non précisée';
-    const email = document.getElementById('emailInput').value;
+    confirmationMsg.classList.add('hidden');
+    errorMsg.classList.add('hidden');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Envoi en cours...';
+    submitBtn.disabled = true;
 
-    const subject = encodeURIComponent(`Demande de devis STANDELIO — ${text}`);
-    const body = encodeURIComponent(
-      `Bonjour,\n\nJe souhaite un devis pour une enseigne lumineuse 3D :\n\n` +
-      `- Texte / Logo : ${text}\n` +
-      `- Pack : ${pack}\n` +
-      `- Largeur approximative : ${width}\n` +
-      `- Mon e-mail : ${email}\n\nMerci d'avance !`
-    );
+    const formData = new FormData(quoteForm);
 
-    confirmationMsg.classList.remove('hidden');
-    window.location.href = `mailto:standelio29@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        confirmationMsg.classList.remove('hidden');
+        quoteForm.reset();
+      } else {
+        errorMsg.classList.remove('hidden');
+      }
+    } catch (error) {
+      errorMsg.classList.remove('hidden');
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   });
 });
