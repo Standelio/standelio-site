@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STANDELIO — Enseignes Lumineuses 3D</title>
+
+  <!-- Police Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <!-- Framework Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Ta feuille de style CSS dédiée -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="miami-bg min-h-screen antialiased">
+
+  <!-- NAVIGATION MINIMALISTE -->
+  <header class="fixed top-0 w-full z-50 backdrop-blur-md bg-[#11060c]/75 border-b border-orange-500/15">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-black tracking-widest text-lg bg-gradient-to-r from-[#ff2a78] via-[#ff7b00] to-[#ffb703] bg-clip-text text-transparent">
+        STANDELIO
+      </a>
+      <nav class="flex items-center gap-6 text-sm font-semibold">
+        <a href="#offres" class="text-orange-100/80 hover:text-amber-300 transition">Tarifs</a>
+        <a href="#devis" class="btn-sunset text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold">
+          Devis gratuit
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO ÉPURÉ AVEC ENSEIGNE INTERACTIVE -->
+  <section class="pt-36 pb-20 px-6 text-center max-w-4xl mx-auto">
+    <p class="uppercase tracking-[0.25em] text-xs font-bold text-amber-300 mb-5">
+      Signalétique lumineuse 3D • Sur-mesure
+    </p>
+
+    <h1 id="signText" class="neon-sign neon-on text-5xl sm:text-7xl md:text-8xl font-black mb-8 select-none">
+      STANDELIO
+    </h1>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+      <button id="toggleSignBtn" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-amber-400/50 text-amber-200 bg-[#220e18]/80 hover:bg-[#3a1626] transition">
+        💡 Éteindre l'enseigne
+      </button>
+      <a href="#devis" class="btn-sunset text-white px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold">
+        Demander un devis
+      </a>
+    </div>
+
+    <p class="text-orange-100/75 text-base sm:text-lg max-w-xl mx-auto">
+      Des enseignes lumineuses sur-mesure imprimées en 3D, prêtes à brancher pour commerces, bars et créateurs.
+    </p>
+  </section>
+
+  <!-- 3 ATOUTS CLÉS -->
+  <section class="py-12 px-6 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-warm rounded-2xl p-6 text-center">
+        <div class="text-3xl mb-3">✨</div>
+        <h3 class="font-extrabold text-amber-300 mb-2">100 % Sur-mesure</h3>
+        <p class="text-sm text-orange-100/75">Lettres ou logos adaptés à votre identité, fabriqués localement en impression 3D.</p>
+      </div>
+      <div class="card-warm rounded-2xl p-6 text-center">
+        <div class="text-3xl mb-3">💧</div>
+        <h3 class="font-extrabold text-pink-400 mb-2">Étanche IP65 / IP67</h3>
+        <p class="text-sm text-orange-100/75">Éclairage LED homogène et alimentation sécurisée conçus pour durer.</p>
+      </div>
+      <div class="card-warm rounded-2xl p-6 text-center">
+        <div class="text-3xl mb-3">🔌</div>
+        <h3 class="font-extrabold text-orange-400 mb-2">Prêt à brancher</h3>
+        <p class="text-sm text-orange-100/75">Livré entièrement câblé et testé, prêt à être installé où vous le souhaitez.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section id="offres" class="py-20 px-6 max-w-4xl mx-auto">
+    <h2 class="text-3xl sm:text-4xl font-black text-center mb-12 bg-gradient-to-r from-[#ff2a78] via-[#ff7b00] to-[#ffb703] bg-clip-text text-transparent">
+      Nos Offres
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Pack Intérieur -->
+      <div class="card-warm rounded-3xl p-8 flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Vitrine & Comptoir</span>
+          <h3 class="text-2xl font-black mb-4">Pack Intérieur</h3>
+          <p class="text-5xl font-black text-white mb-6">100 €<span class="text-base font-semibold text-orange-100/60"> / dès</span></p>
+          <ul class="space-y-3 text-sm text-orange-100/80 mb-8">
+            <li>• Lettres 3D légères & finition nette</li>
+            <li>• Éclairage LED homogène 12V</li>
+            <li>• Transformateur inclus, prêt à brancher</li>
+          </ul>
+        </div>
+        <a href="#devis" data-pack="Pack Intérieur (dès 100 €)" class="pack-link w-full text-center py-3 rounded-full font-bold text-sm border border-pink-500/50 text-pink-200 hover:bg-pink-500/20 transition">
+          Choisir ce pack
+        </a>
+      </div>
+
+      <!-- Pack Extérieur -->
+      <div class="card-warm rounded-3xl p-8 border-orange-400/60 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-4 right-4 bg-gradient-to-r from-[#ff2a78] to-[#ff7b00] text-white text-[10px] font-black uppercase px-3 py-1 rounded-full">
+          Populaire
+        </div>
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 mb-2">Façade & Boutique</span>
+          <h3 class="text-2xl font-black mb-4">Pack Extérieur</h3>
+          <p class="text-5xl font-black text-white mb-6">250 €<span class="text-base font-semibold text-orange-100/60"> / dès</span></p>
+          <ul class="space-y-3 text-sm text-orange-100/80 mb-8">
+            <li>• Boîtiers résistants aux UV & intempéries</li>
+            <li>• LED & alimentation étanches IP66 / IP67</li>
+            <li>• Câblage étanche prêt à brancher</li>
+          </ul>
+        </div>
+        <a href="#devis" data-pack="Pack Extérieur (dès 250 €)" class="pack-link btn-sunset w-full text-center py-3 rounded-full font-bold text-sm text-white">
+          Choisir ce pack
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULAIRE DE DEVIS SIMPLE -->
+  <section id="devis" class="py-20 px-6 max-w-xl mx-auto">
+    <div class="card-warm rounded-3xl p-8 sm:p-10">
+      <h2 class="text-3xl font-black text-center mb-2">Devis rapide</h2>
+      <p class="text-center text-sm text-orange-100/70 mb-8">
+        Réponse sous 24h • ou directement sur <a href="mailto:standelio29@gmail.com" class="text-amber-300 underline font-semibold">standelio29@gmail.com</a>
+      </p>
+
+      <form id="quoteForm" class="space-y-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Texte de votre enseigne</label>
+          <input type="text" id="enseigneText" required placeholder="Ex : BAR SUNSET, L'ATELIER..." class="w-full rounded-xl bg-[#16080f] border border-orange-500/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-pink-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Pack souhaité</label>
+          <select id="packSelect" class="w-full rounded-xl bg-[#16080f] border border-orange-500/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-pink-400">
+            <option value="Pack Intérieur (dès 100 €)">Pack Intérieur (dès 100 €)</option>
+            <option value="Pack Extérieur (dès 250 €)" selected>Pack Extérieur (dès 250 €)</option>
+            <option value="Logo sur-mesure">Logo sur-mesure</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Largeur approximative (optionnel)</label>
+          <input type="text" id="widthInput" placeholder="Ex : 80 cm, 1m20..." class="w-full rounded-xl bg-[#16080f] border border-orange-500/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-pink-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Votre e-mail</label>
+          <input type="email" id="emailInput" required placeholder="vous@entreprise.fr" class="w-full rounded-xl bg-[#16080f] border border-orange-500/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-pink-400" />
+        </div>
+
+        <button type="submit" class="btn-sunset w-full py-3.5 rounded-full font-extrabold text-sm text-white mt-2">
+          Envoyer ma demande
+        </button>
+      </form>
+
+      <div id="confirmationMsg" class="hidden mt-6 p-4 rounded-xl bg-amber-500/15 border border-amber-400/40 text-center text-sm text-amber-200">
+        Merci ! Votre client mail va s'ouvrir pour envoyer votre demande à <strong>standelio29@gmail.com</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer class="py-10 px-6 text-center text-xs text-orange-100/50 border-t border-orange-500/15">
+    <p class="font-bold text-orange-100/80 mb-1">STANDELIO — Signalétique lumineuse 3D</p>
+    <p>Contact : <a href="mailto:standelio29@gmail.com" class="hover:text-amber-300 transition">standelio29@gmail.com</a> • © 2026</p>
+  </footer>
+
+  <!-- Ton script JavaScript dédié -->
+  <script src="script.js"></script>
+</body>
+</html>
